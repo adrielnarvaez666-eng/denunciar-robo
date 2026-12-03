@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formulario privado para organizar los datos observados de un incidente.">
+  <title>Registro de incidente</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Registro de incidente, inicio">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span>Registro <span class="brand-light">de incidente</span></span>
+    </a>
+    <span class="header-note">Formulario privado</span>
+  </header>
+
+  <main class="page">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">INFORME DE INCIDENTE</p>
+      <h1 id="page-title">Registra lo que ocurrió</h1>
+      <p class="intro-copy">Anota los detalles que recuerdes para organizar la información del incidente.</p>
+    </section>
+
+    <aside class="notice" role="note">
+      <span class="notice-icon" aria-hidden="true">i</span>
+      <p><strong>Importante:</strong> describe únicamente hechos que hayas observado o que puedas atribuir a una fuente. Este formulario no envía ni guarda datos en un servidor y no sustituye una denuncia oficial. Si hay peligro inmediato, contacta a los servicios de emergencia de tu zona.</p>
+    </aside>
+
+    <form id="incident-form">
+      <section class="form-card" aria-labelledby="incident-heading">
+        <div class="section-heading">
+          <span class="section-number">01</span>
+          <div>
+            <h2 id="incident-heading">Datos del incidente</h2>
+            <p>Fecha, lugar y detalles del hecho.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="date">Fecha <span class="required">*</span></label>
+            <input id="date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="time">Hora aproximada</label>
+            <input id="time" name="time" type="time">
+          </div>
+          <div class="field">
+            <label for="country">País <span class="required">*</span></label>
+            <input id="country" name="country" type="text" autocomplete="country-name" placeholder="Ej. México" required>
+          </div>
+          <div class="field">
+            <label for="city">Ciudad o localidad</label>
+            <input id="city" name="city" type="text" autocomplete="address-level2" placeholder="Ej. Guadalajara">
+          </div>
+          <div class="field">
+            <label for="amount">Monto estimado</label>
+            <div class="amount-input">
+              <input id="amount" name="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+              <input id="currency" name="currency" type="text" aria-label="Moneda" maxlength="8" placeholder="Moneda">
+            </div>
+          </div>
+          <div class="field">
+            <label for="street">Calle o lugar donde ocurrió</label>
+            <input id="street" name="street" type="text" autocomplete="street-address" placeholder="Calle, zona o referencia">
+          </div>
+          <div class="field field-wide">
+            <label for="incident-details">¿Qué sucedió?</label>
+            <textarea id="incident-details" name="incidentDetails" rows="4" placeholder="Describe brevemente lo que viste o sabes y cómo obtuviste la información."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-card" aria-labelledby="person-heading">
+        <div class="section-heading">
+          <span class="section-number">02</span>
+          <div>
+            <h2 id="person-heading">Persona observada</h2>
+            <p>Completa solo los datos que conozcas; no supongas ni inventes información.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="person-name">Nombre o alias (si lo conoces)</label>
+            <input id="person-name" name="personName" type="text" autocomplete="off" placeholder="Nombre o alias">
+          </div>
+          <div class="field">
+            <label for="gender">Género (si lo conoces)</label>
+            <select id="gender" name="gender">
+              <option value="">Prefiero no indicarlo / No lo sé</option>
+              <option value="Mujer">Mujer</option>
+              <option value="Hombre">Hombre</option>
+              <option value="No binario">No binario</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+          <div class="field field-wide">
+            <label for="description">Descripción observable</label>
+            <textarea id="description" name="description" rows="4" placeholder="Por ejemplo: ropa, estatura aproximada u otros rasgos visibles. Evita conclusiones o características que no hayas confirmado."></textarea>
+          </div>
+          <div class="field field-wide">
+            <label for="sightings">Calles o lugares donde fue vista la persona</label>
+            <textarea id="sightings" name="sightings" rows="3" placeholder="Indica calles, zona y hora aproximada, si la recuerdas."></textarea>
+            <span class="field-hint">No publiques estos datos ni los uses para confrontar o identificar públicamente a alguien.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <button class="button button-secondary" type="reset">Limpiar formulario</button>
+        <button class="button button-primary" type="submit">Revisar registro <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+
+    <section id="result" class="result-card" aria-live="polite" aria-labelledby="result-heading" hidden>
+      <div class="result-heading">
+        <div>
+          <p class="eyebrow">VISTA PREVIA LOCAL</p>
+          <h2 id="result-heading">Registro preparado</h2>
+        </div>
+        <button id="close-result" class="icon-button" type="button" aria-label="Cerrar vista previa">×</button>
+      </div>
+      <p class="result-note">Esta vista solo está disponible en esta página. No se ha enviado ni guardado.</p>
+      <dl id="result-details" class="result-details"></dl>
+    </section>
+
+    <footer class="page-footer">
+      <span>Usa esta información con responsabilidad.</span>
+      <span>Los campos con <span class="required">*</span> son obligatorios.</span>
+    </footer>
+  </main>
+</body>
+</html>
